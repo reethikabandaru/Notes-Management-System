@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}All Notes | Notes Management System{% endblock %}
+
+{% block css %}
+<style>
+.notes-wrapper {
+    padding: 25px 10px;
+}
+
+/* Header */
+.notes-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.notes-header h2 {
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+/* Card UI (same as dashboard) */
+.card-ui {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.card-ui:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Note */
+.note-title {
+    font-weight: 600;
+    font-size: 17px;
+    color: #333;
+}
+
+.note-content {
+    font-size: 14px;
+    color: #6c757d;
+    margin-top: 10px;
+    max-height: 85px;
+    overflow: hidden;
+}
+
+.note-date {
+    font-size: 12px;
+    color: gray;
+    margin-top: 10px;
+}
+
+/* Buttons */
+.btn-sm {
+    border-radius: 8px;
+}
+
+/* Empty */
+.empty-box {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .notes-wrapper {
+        padding: 15px 8px;
+    }
+
+    .card-ui {
+        padding: 15px;
+    }
+
+    .note-title {
+        font-size: 15px;
+    }
+
+    .note-content {
+        font-size: 13px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container notes-wrapper">
+
+    <!-- Header -->
+    <div class="notes-header">
+        <h2><i class="fas fa-book me-2"></i>Your Notes</h2>
+        <p class="text-muted">All your saved notes in one place</p>
+    </div>
+
+    {% if notes %}
+    <div class="row g-4">
+
+        {% for note in notes %}
+        <div class="col-12 col-sm-6 col-lg-4 d-flex">
+            <div class="card-ui w-100 d-flex flex-column">
+
+                <div class="note-title">
+                    {{ note.title }}
+                </div>
+
+                <div class="note-content">
+                    {{ note.content }}
+                </div>
+
+                <div class="note-date">
+                    {{ note.created_at }}
+                </div>
+
+                <div class="mt-auto d-flex gap-2 pt-3 flex-wrap">
+                    <a href="/viewnotes/{{ note.id }}" class="btn btn-info btn-sm text-white">
+                        <i class="fas fa-eye"></i>
+                    </a>
+
+                    <a href="/updatenote/{{ note.id }}" class="btn btn-warning btn-sm">
+                        <i class="fas fa-edit"></i>
+                    </a>
+
+                    <a href="/deletenote/{{ note.id }}" class="btn btn-danger btn-sm">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="empty-box">
+        <p class="text-muted">No notes available</p>
+        <a href="/addnote" class="btn btn-primary">Create your first note</a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

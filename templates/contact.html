@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | Notes Management System{% endblock %}
+
+{% block css %}
+<style>
+.contact-wrapper {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.contact-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 35px 30px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.contact-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+.contact-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 25px;
+}
+
+/* Input Group */
+.input-group {
+    position: relative;
+}
+
+.input-group i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group textarea {
+    padding-left: 38px;
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+textarea.form-control {
+    min-height: 110px;
+    resize: none;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 8px rgba(13,110,253,0.2);
+}
+
+/* Button */
+.btn-send {
+    width: 100%;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+}
+
+.btn-send:hover {
+    background-color: #0b5ed7;
+    transform: scale(1.02);
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .contact-card {
+        padding: 25px 20px;
+    }
+
+    .contact-card h2 {
+        font-size: 20px;
+    }
+
+    .form-control {
+        font-size: 14px;
+    }
+
+    textarea.form-control {
+        min-height: 90px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-wrapper">
+    <div class="contact-card">
+
+        <h2>
+            <i class="fas fa-envelope me-2"></i>Contact Us
+        </h2>
+
+        <p class="contact-subtitle">
+            We'd love to hear from you. Send us a message.
+        </p>
+
+        <form method="POST" onsubmit="handleSubmit(this)">
+
+            <div class="input-group mb-3">
+                <i class="fas fa-user"></i>
+                <input type="text" class="form-control"
+                       placeholder="Full Name" name="name" required>
+            </div>
+
+            <div class="input-group mb-3">
+                <i class="fas fa-envelope"></i>
+                <input type="email" class="form-control"
+                       placeholder="Email Address" name="email" required>
+            </div>
+
+            <div class="input-group mb-3">
+                <i class="fas fa-phone"></i>
+                <input type="tel" class="form-control"
+                       placeholder="Phone Number" name="phone" required>
+            </div>
+
+            <div class="input-group mb-3">
+                <i class="fas fa-comment"></i>
+                <textarea class="form-control"
+                          name="message"
+                          placeholder="Your Message" required></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-send" id="submitBtn">
+                <i class="fas fa-paper-plane me-1"></i> Send Message
+            </button>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script>
+function handleSubmit(form) {
+    const btn = document.getElementById("submitBtn");
+    btn.innerHTML = "Sending...";
+    btn.disabled = true;
+}
+</script>
+{% endblock %}

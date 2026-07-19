@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}View Note | Notes Management System{% endblock %}
+
+{% block css %}
+<style>
+.viewnote-wrapper {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.viewnote-card {
+    width: 100%;
+    max-width: 700px;
+    padding: 35px 30px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.viewnote-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.note-title {
+    font-weight: 600;
+    color: #0d6efd;
+    word-wrap: break-word;
+}
+
+.note-date {
+    font-size: 13px;
+    color: gray;
+    margin-top: 5px;
+}
+
+.note-content {
+    margin-top: 20px;
+    line-height: 1.7;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    color: #444;
+}
+
+/* Back Button */
+.btn-secondary {
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    transform: scale(1.02);
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .viewnote-card {
+        padding: 25px 20px;
+    }
+
+    .note-title {
+        font-size: 20px;
+    }
+
+    .note-content {
+        font-size: 14px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="viewnote-wrapper">
+    <div class="viewnote-card">
+
+        <h3 class="note-title">
+            <i class="fas fa-sticky-note me-2"></i>{{ note.title }}
+        </h3>
+
+        <p class="note-date">
+            <i class="fas fa-clock me-1"></i>{{ note.created_at }}
+        </p>
+
+        <hr>
+
+        <div class="note-content">
+            {{ note.content }}
+        </div>
+
+        <div class="mt-4">
+            <a href="/viewall" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-1"></i> Back
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

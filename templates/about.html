@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}About | Notes Management System{% endblock %}
+
+{% block css %}
+<style>
+.about-wrapper {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.about-card {
+    width: 100%;
+    max-width: 720px;
+    padding: 35px 30px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.about-title {
+    text-align: center;
+    font-weight: 600;
+    color: #0d6efd;
+    margin-bottom: 10px;
+}
+
+.about-subtitle {
+    text-align: center;
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.about-card p {
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Section Titles */
+.section-title {
+    margin-top: 25px;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+/* Lists */
+.about-card ul {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.about-card li {
+    margin-bottom: 6px;
+    color: #555;
+}
+
+/* Button */
+.btn-primary {
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .about-card {
+        padding: 25px 20px;
+    }
+
+    .about-title {
+        font-size: 20px;
+    }
+
+    .section-title {
+        font-size: 16px;
+    }
+
+    .about-card p,
+    .about-card li {
+        font-size: 14px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-wrapper">
+    <div class="about-card">
+
+        <h2 class="about-title">
+            <i class="fas fa-info-circle me-2"></i>About Notes Management System
+        </h2>
+
+        <p class="about-subtitle">
+            A simple, secure, and efficient way to manage your notes
+        </p>
+
+        <p>
+            The <strong>Notes Management System</strong> is a secure web application built using
+            <strong>Flask (Python)</strong> and <strong>SQLite</strong>.
+        </p>
+
+        <p>
+            It allows users to efficiently create, manage, and organize their notes with complete privacy.
+            Each user gets a dedicated workspace ensuring secure access.
+        </p>
+
+        <!-- Features -->
+        <div class="section-title">
+            <i class="fas fa-tools text-success me-1"></i> Features
+        </div>
+
+        <ul>
+            <li>User Registration & Login</li>
+            <li>Secure Password Encryption</li>
+            <li>Create, Read, Update, Delete Notes</li>
+            <li>Forgot Password with OTP</li>
+            <li>User-specific data access</li>
+        </ul>
+
+        <!-- Technologies -->
+        <div class="section-title">
+            <i class="fas fa-cogs text-warning me-1"></i> Technologies Used
+        </div>
+
+        <ul>
+            <li>Frontend: HTML, CSS, Bootstrap</li>
+            <li>Backend: Flask (Python)</li>
+            <li>Database: SQLite</li>
+        </ul>
+
+        <!-- Button -->
+        <div class="text-center mt-4">
+            {% if session.get('user_id') %}
+                <a href="/dashboard" class="btn btn-primary">
+                    <i class="fas fa-arrow-left me-1"></i> Dashboard
+                </a>
+            {% else %}
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-user me-1"></i> Login
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}
