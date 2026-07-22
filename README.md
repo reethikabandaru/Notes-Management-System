@@ -21,11 +21,11 @@ A web-based Notes Management System developed using Python and Flask. This appli
 ## 📂 Project Structure
 
 ```
+
 Notes-Management-System/
 │
 ├── app.py
 ├── init_db.py
-├── notes.db
 ├── templates/
 └── README.md
 ```
