@@ -8,7 +8,7 @@ A web-based Notes Management System developed using Python and Flask. This appli
 - Flask
 - HTML5
 - CSS3
-- SQLite
+- MYSQL
 
 ## ✨ Features
 
